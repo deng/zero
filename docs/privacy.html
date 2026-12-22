@@ -14,7 +14,7 @@
 </head>
 <body>
   <h1>Privacy Policy</h1>
-  <p class="date">Last updated: September 17, 2026</p>
+  <p class="date">Last updated: December 22, 2026</p>
 
   <p>ZeroWallet ("we", "our", or "the app") is a self-custody cryptocurrency wallet. This Privacy Policy explains how we handle your information when you use ZeroWallet.</p>
 
@@ -22,31 +22,44 @@
   <p>ZeroWallet is a <strong>self-custody</strong> wallet. Your private keys, mnemonics (seed phrases), and passwords are generated and stored <strong>exclusively on your device</strong>. They are encrypted (XOR + SHA-256 with a random initialization vector) before being stored locally. We do not have access to them, we cannot recover them for you, and they never leave your device.</p>
 
   <h2>2. No Account Registration</h2>
-  <p>ZeroWallet does not require you to create an account, provide an email address, or submit any personal information. You can use all core wallet features without identifying yourself.</p>
+  <p>The wallet does not require you to create an account, provide an email address, or submit any personal information, and there is no login or account system. You can use the core wallet features without identifying yourself. If you choose the optional MoneyGram cash withdrawal, you will be asked to provide identity information directly to MoneyGram as described in Section 5.</p>
 
   <h2>3. What Information Is Stored Locally</h2>
-  <p>The following data is stored solely on your device and is never transmitted to us:</p>
+  <p>The following data is stored on your device and is not transmitted to the developer:</p>
   <ul>
     <li>Encrypted private keys and mnemonics</li>
     <li>Wallet names and preferences you set</li>
     <li>Transaction history (fetched from public blockchains and cached locally)</li>
     <li>App settings (language, theme, developer mode)</li>
+    <li>Local MoneyGram withdrawal records, including the identity fields you submitted to MoneyGram (see Section 5)</li>
   </ul>
 
   <h2>4. Data You Broadcast to Public Blockchains</h2>
   <p>When you send a transaction, the transaction data — including your wallet address, the recipient's address, and the amount — is broadcast to the relevant blockchain network. Blockchain transactions are <strong>public and immutable</strong>. This is inherent to how blockchains operate and is not controlled by ZeroWallet.</p>
 
   <h2>5. Third-Party Services</h2>
-  <p>ZeroWallet interacts with the following third-party services to provide certain features. These services may receive your wallet address or transaction details as necessary to fulfill your requests:</p>
+  <p>ZeroWallet interacts with the following third-party services to provide certain features. These services may receive your wallet address, transaction details, or other information as necessary to fulfill your requests:</p>
   <ul>
-    <li><strong>Blockchain RPC Nodes:</strong> Public or user-configured RPC endpoints are used to query blockchain data and broadcast transactions.</li>
-    <li><strong>Decentralized Exchange (DEX) Aggregators:</strong> OKX DEX and Jupiter aggregator APIs receive swap requests. They may receive your wallet address and the transaction parameters required for the swap.</li>
-    <li><strong>Price Feeds:</strong> Price data is fetched from Binance, Bitget, DexScreener, and API Ninjas via a gateway service.</li>
-    <li><strong>WalletConnect:</strong> When you connect to decentralized applications (dApps) via WalletConnect, a connection is established between your device and the dApp. ZeroWallet does not monitor or log these connections.</li>
+    <li><strong>Blockchain RPC Nodes and our self-hosted RPC hub:</strong> Public, user-configured, or self-hosted RPC endpoints (including <code>*.bithub.pro</code>) are used to query blockchain data and broadcast transactions.</li>
+    <li><strong>Self-hosted data gateways:</strong> Our gateways at <code>*.bithub.pro</code> proxy requests to the providers listed below and receive the wallet address and request parameters needed to answer the request.
+      <ul>
+        <li><strong>wallet-assets.bithub.pro</strong> → CoinStats, TronGrid, and Stellar Horizon for asset discovery and balances.</li>
+        <li><strong>wallet-tx.bithub.pro</strong> → Etherscan, TronGrid, Aptos Labs, Solscan, and Blockberry for transaction history.</li>
+        <li><strong>token-meta.bithub.pro</strong> → CoinGecko, Trust Wallet assets, and on-chain calls for token metadata and logos.</li>
+        <li><strong>defillama.bithub.pro</strong> → DeFiLlama for the dApp directory.</li>
+        <li><strong>evm-networks.bithub.pro</strong> → Chainlist for EVM network metadata.</li>
+        <li><strong>did.bithub.pro</strong> → self-hosted DID resolution and authentication; no third-party upstream.</li>
+      </ul>
+    </li>
+    <li><strong>Decentralized Exchange (DEX) Aggregators:</strong> OKX DEX (via our <code>dex-swap.bithub.pro</code> gateway) and Jupiter (Solana) receive swap requests. They may receive your wallet address and the transaction parameters required for the swap.</li>
+    <li><strong>Price Feeds:</strong> Price data is fetched from Binance, Bitget, DexScreener, and API Ninjas through our <code>price-feed.bithub.pro</code> gateway.</li>
+    <li><strong>WalletConnect / Reown:</strong> When you connect to decentralized applications (dApps) via WalletConnect, a connection is established between your device, the WalletConnect relay, and the dApp. ZeroWallet does not monitor or log these connections beyond the session state stored on your device.</li>
+    <li><strong>MoneyGram (optional cash withdrawal on Stellar):</strong> For Stellar (XLM) wallets, ZeroWallet offers an optional cash withdrawal flow powered by MoneyGram's Stellar SEP-10/SEP-24 anchor at <code>stellar.moneygram.com</code>. If you choose to use it, the app sends your Stellar address, the withdrawal and transaction details, and the identity information you enter (first and last name, mobile phone number, date of birth, address, city, postal code, country, and optional state or province) to MoneyGram so MoneyGram can perform its own identity verification and process the withdrawal. MoneyGram is a separate, licensed money transfer provider and its own privacy policy and terms apply. ZeroWallet also stores a local record of the withdrawal (including the submitted identity fields) on your device so you can track its status.</li>
   </ul>
+  <p>We do not sell your personal information. We do not use the information sent to these services for advertising or tracking.</p>
 
   <h2>6. Analytics & Crash Reporting</h2>
-  <p>ZeroWallet does <strong>not</strong> integrate any third-party analytics SDKs (such as Google Analytics, Firebase, or similar). We do not track your in-app behavior, screen views, or feature usage.</p>
+  <p>ZeroWallet does <strong>not</strong> integrate any third-party analytics or crash-reporting SDKs (such as Google Analytics, Firebase, or similar). We do not track your in-app behavior, screen views, or feature usage. Our self-hosted gateways process the requests described in Section 5 solely to provide the requested features and are not used for advertising or behavioral tracking.</p>
 
   <h2>7. Data Security</h2>
   <p>We implement the following measures to protect your data on your device:</p>
